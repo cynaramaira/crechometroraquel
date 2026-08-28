@@ -8,7 +8,7 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Google Fonts: Poppins (Amigável) e Inter -->
+    <!-- Google Fonts: Poppins e Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@500;700;900&display=swap" rel="stylesheet">
     
     <!-- PapaParse para CSV -->
@@ -22,7 +22,7 @@
         :root {
             --color-brand-blue: #024796;
             --color-brand-dark: #001226;
-            --color-brand-orange: #f83d03; /* O Laranja Principal */
+            --color-brand-orange: #f83d03;
             --color-fun-green: #34d399;
             --color-fun-purple: #a78bfa;
         }
@@ -119,7 +119,6 @@
         <!-- Toggle Controls -->
         <div class="bg-[#0f172a] p-2 flex gap-2 shrink-0 border-b border-slate-800">
             <button onclick="setMode('creches')" id="btn-creches" class="flex-1 py-2 px-4 rounded-xl text-sm font-bold transition-all transform hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2 bg-[#024796] text-white shadow-lg shadow-blue-900/50 border border-blue-400/30">
-                <!-- Ícone agora Branco ou Laranja muito claro para contraste no azul, ou o Laranja Jamildo se preferir "marca sobre marca" -->
                 <i class="fas fa-school text-[#f83d03] bg-white rounded-full p-1 text-[10px]"></i> CRECHES
             </button>
             <button onclick="setMode('vagas')" id="btn-vagas" class="flex-1 py-2 px-4 rounded-xl text-sm font-bold transition-all hover:bg-slate-800 text-slate-400 flex items-center justify-center gap-2">
@@ -130,15 +129,54 @@
         <!-- Conteúdo -->
         <div id="dashboard-content" class="flex-1 overflow-y-auto relative hidden opacity-0 transition-opacity duration-500">
             
+            <!-- Contextualização da Nova Meta -->
+            <div class="px-4 pt-4">
+                <div class="bg-blue-950/40 border border-blue-500/20 rounded-xl p-2.5 flex items-start gap-2.5 text-[11px] leading-snug text-blue-200">
+                    <i class="fas fa-info-circle text-blue-400 text-sm shrink-0 mt-0.5"></i>
+                    <div>
+                        <span class="font-bold text-white">Revisão de meta:</span> O Governo de Pernambuco informou que pretende entregar 100 creches até o fim de 2026, com as 150 restantes previstas até meados de 2027.
+                    </div>
+                </div>
+            </div>
+
             <!-- Cards de Status -->
             <div class="p-4 grid grid-cols-2 gap-4">
-                <!-- Card Meta -->
+                
+                <!-- Card Nova Meta (Destaque Principal) -->
+                <div class="col-span-2 bg-gradient-to-br from-slate-900 via-slate-800 to-[#024796]/30 rounded-2xl p-4 border border-[#f83d03]/40 relative overflow-hidden shadow-xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-[#f83d03] text-white text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded shadow">Nova Meta</span>
+                            <span class="text-[10px] text-slate-300 font-bold uppercase">Previsão até Dez/2026</span>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-[#f83d03]" id="revised-percent">0% atingido</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 pt-1 border-t border-slate-700/60">
+                        <div class="flex flex-col">
+                            <span class="text-[10px] text-slate-400 uppercase">Objetivo Ajustado</span>
+                            <span id="revised-target-value" class="text-2xl font-black text-white">100</span>
+                        </div>
+                        <div class="flex flex-col text-right">
+                            <span class="text-[10px] text-slate-400 uppercase">Ritmo p/ Nova Meta</span>
+                            <div class="flex items-baseline justify-end gap-1">
+                                <span id="revised-rate-value" class="text-2xl font-black text-[#f83d03]">0</span>
+                                <span id="revised-rate-unit" class="text-[9px] text-slate-400 uppercase font-bold">/mês</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Meta Original (Prometida vs Realidade) -->
                 <div class="col-span-2 glass-card rounded-2xl p-5 relative overflow-hidden group">
                     <div class="absolute right-0 top-0 p-4 opacity-10 transform rotate-12 group-hover:rotate-0 transition-transform duration-700">
                         <i class="fas fa-clipboard-check text-8xl text-white"></i>
                     </div>
                     
-                    <h2 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Meta vs Realidade</h2>
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Meta de Campanha (Original)</h2>
+                        <span class="text-[9px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded border border-slate-700">Prometido em 2022</span>
+                    </div>
                     
                     <div class="flex items-center justify-between">
                         <div class="relative w-24 h-24 shrink-0">
@@ -158,24 +196,22 @@
                             </div>
                             <div class="w-full h-px bg-slate-700 my-2"></div>
                             <div class="flex flex-col">
-                                <span class="text-[10px] text-slate-400 uppercase">Meta Prometida</span>
+                                <span class="text-[10px] text-slate-400 uppercase">Meta Prometida Inicial</span>
                                 <span id="target-value" class="text-lg font-bold text-slate-300 font-mono">250</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Card de Ritmo (Agora em Laranja Jamildo) -->
+                <!-- Card de Ritmo p/ Meta de 250 -->
                 <div class="col-span-2 bg-gradient-to-r from-slate-800 to-slate-900 rounded-2xl p-4 border border-slate-700 flex items-center justify-between shadow-lg">
                     <div>
-                        <!-- Texto Laranja -->
-                        <p class="text-[10px] font-bold text-[#f83d03] uppercase mb-1"><i class="fas fa-hard-hat mr-1"></i> Ritmo Necessário</p>
+                        <p class="text-[10px] font-bold text-[#f83d03] uppercase mb-1"><i class="fas fa-hard-hat mr-1"></i> Ritmo p/ Meta Inicial (250)</p>
                         <div class="flex items-baseline gap-1">
                             <span id="rate-value" class="text-2xl font-black text-white">0</span>
                             <span id="rate-unit" class="text-[10px] font-bold text-slate-400 uppercase">por mês</span>
                         </div>
                     </div>
-                    <!-- Ícone Laranja -->
                     <div class="h-10 w-10 bg-[#f83d03]/10 rounded-full flex items-center justify-center text-[#f83d03] pulse-soft">
                         <i class="fas fa-tachometer-alt"></i>
                     </div>
@@ -218,7 +254,14 @@
             csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ0qnK9dNZVZRNEOiykKx1lcjnu0ioxBB-z2-pOzmJ1DnccKtwbierRrqLqlqUH3LkL4sr8obOenZcI/pub?output=csv',
             mandateStart: new Date('2023-01-01'),
             mandateEnd: new Date('2026-12-31'),
-            goals: { creches: 250, vagas: 60000 }
+            goals: { 
+                creches: 250, 
+                vagas: 60000 
+            },
+            revisedGoals: { 
+                creches: 100, 
+                vagas: 24000 
+            }
         };
 
         let state = { data: [], mode: 'creches', monthsLeft: 1 };
@@ -254,7 +297,6 @@
         function processData(rawData) {
             state.data = rawData.map(row => {
                 const keys = Object.keys(row);
-                // BUSCA INTELIGENTE: Ignora acentos e maiúsculas para achar a coluna certa
                 const getVal = (search) => {
                     const key = keys.find(k => 
                         k.toLowerCase()
@@ -315,37 +357,48 @@
 
         function render() {
             const isCreche = state.mode === 'creches';
-            const goal = isCreche ? CONFIG.goals.creches : CONFIG.goals.vagas;
+            const originalGoal = isCreche ? CONFIG.goals.creches : CONFIG.goals.vagas;
+            const revisedGoal = isCreche ? CONFIG.revisedGoals.creches : CONFIG.revisedGoals.vagas;
+            
             const now = new Date();
             now.setHours(0,0,0,0);
             
-            // CORREÇÃO: Agora contamos TODOS os itens do CSV no total,
-            // independentemente se a data é futura ou passada.
             const deliveredItems = state.data; 
             
             const currentTotal = isCreche 
                 ? deliveredItems.length 
                 : deliveredItems.reduce((acc, cur) => acc + cur.vagas, 0);
 
-            const pct = Math.min(100, (currentTotal / goal) * 100);
+            // Cálculos da Meta Original (250 / 60.000)
+            const pctOriginal = Math.min(100, (currentTotal / originalGoal) * 100);
             const circle = document.getElementById('gauge-circle');
-            const offset = 251 - (pct/100)*251;
+            const offset = 251 - (pctOriginal / 100) * 251;
             circle.style.strokeDashoffset = offset;
             
-            // Lógica de Cores Ajustada:
-            if(pct < 10) circle.style.stroke = '#ef4444'; 
-            else if(pct < 50) circle.style.stroke = '#f83d03'; 
+            if(pctOriginal < 10) circle.style.stroke = '#ef4444'; 
+            else if(pctOriginal < 50) circle.style.stroke = '#f83d03'; 
             else circle.style.stroke = '#34d399'; 
 
             animateValue(document.getElementById('current-value'), currentTotal);
-            document.getElementById('target-value').innerText = goal.toLocaleString('pt-BR');
-            document.getElementById('percent-text').innerText = pct.toFixed(1) + '%';
+            document.getElementById('target-value').innerText = originalGoal.toLocaleString('pt-BR');
+            document.getElementById('percent-text').innerText = pctOriginal.toFixed(1) + '%';
 
-            const remaining = Math.max(0, goal - currentTotal);
-            const rate = Math.ceil(remaining / state.monthsLeft);
-            document.getElementById('rate-value').innerText = rate.toLocaleString('pt-BR');
+            const remainingOriginal = Math.max(0, originalGoal - currentTotal);
+            const rateOriginal = Math.ceil(remainingOriginal / state.monthsLeft);
+            document.getElementById('rate-value').innerText = rateOriginal.toLocaleString('pt-BR');
             document.getElementById('rate-unit').innerText = isCreche ? 'creches / mês' : 'vagas / mês';
 
+            // Cálculos da Nova Meta (100 / 24.000)
+            const pctRevised = Math.min(100, (currentTotal / revisedGoal) * 100);
+            document.getElementById('revised-target-value').innerText = revisedGoal.toLocaleString('pt-BR');
+            document.getElementById('revised-percent').innerText = `${pctRevised.toFixed(1)}% atingido`;
+
+            const remainingRevised = Math.max(0, revisedGoal - currentTotal);
+            const rateRevised = Math.ceil(remainingRevised / state.monthsLeft);
+            document.getElementById('revised-rate-value').innerText = rateRevised.toLocaleString('pt-BR');
+            document.getElementById('revised-rate-unit').innerText = isCreche ? 'creches/mês' : 'vagas/mês';
+
+            // Renderização da Lista
             const listEl = document.getElementById('data-list');
             listEl.innerHTML = '';
             document.getElementById('total-items').innerText = `${state.data.length} registros`;
